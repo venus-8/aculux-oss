@@ -1,0 +1,34 @@
+# AcuLux
+
+> Open source macOS apps that show a Mac mini's screen in a window on a MacBook: 5K HiDPI 1:1 over a Thunderbolt cable or Wi-Fi, with keyboard and pointer input. Swift, macOS 27.3 or newer, Apple silicon.
+
+## Questions it answers
+
+- How do I use one monitor with a Mac mini and a MacBook without swapping the cable?
+- How can I see a headless Mac mini on my MacBook at full 5K resolution?
+- Is there a self-hosted alternative to macOS Screen Sharing for a Mac on the desk?
+- How do I create a virtual display on macOS and stream it to another Mac?
+- How do I stream the screen over Thunderbolt Bridge with ProRes, or over Wi-Fi with HEVC 4:4:4?
+
+## What it does and does not do
+
+- `acu-server` creates a virtual display (private API `CGVirtualDisplay`), captures it and streams it; `acu-client` decodes, shows it 1:1 and sends input back.
+- ProRes over the Thunderbolt Bridge, hardware HEVC otherwise; the client finds the server with Bonjour.
+- Local network only. Traffic is not encrypted; a pairing code is optional and off by default.
+- No audio, no clipboard sync, nothing before login, not for the Mac App Store.
+
+## Parts
+
+- `Sources/acu-server`: virtual display, capture, encoding, input injection, server window
+- `Sources/acu-client`: decoding, stream window, input capture, menu bar item, dictation socket
+- `Sources/AcuShared`: wire protocol, pairing, permissions, network interfaces
+- `Sources/CGVirtualDisplayPrivate`: declarations of the private display API
+- `Sources/acu-testpattern`: a window used in testing
+- `scripts`: log summary and icon generation
+
+## Docs
+
+- [README](README.md): why, setup, security, build, permissions, tests
+- [Contributing](CONTRIBUTING.md)
+- [Security](SECURITY.md)
+- [License](LICENSE)

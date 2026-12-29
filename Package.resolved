@@ -1,0 +1,15 @@
+{
+  "originHash" : "5b07aa41178eca2c5c2ad0cfaf19169129b00b0714905509987491e0d732132d",
+  "pins" : [
+    {
+      "identity" : "shared-ios",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/denisitpro/shared-ios.git",
+      "state" : {
+        "revision" : "1f1a3fe3aae1850f61af1876127a68468c4c2592",
+        "version" : "0.10.1"
+      }
+    }
+  ],
+  "version" : 3
+}
